@@ -5,11 +5,14 @@ This project involves training and using a deep learning model for image predict
 ⸻
 
 📁 File Structure
-	•	train.py
+
+• train.py
 This file is used to train the model using a provided dataset. It leverages deep learning techniques and saves the trained model for later use.
-	•	predict.py
+
+• predict.py
 This script loads the trained model and makes predictions from input images. It also preprocesses the image data to match the model’s expected input.
-	•	app.py
+
+• app.py
 Runs a simple user interface that allows users to upload an image and receive a prediction. This file connects the model to a basic front-end for interaction.
 
 ⸻
