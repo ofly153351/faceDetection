@@ -1,0 +1,248 @@
+# Configuration file for Face Detection Project
+# Last updated: 2024-01-28
+
+# Project settings
+project:
+  name: "Face Detection with YOLOv8"
+  version: "1.0.0"
+  author: "Your Name"
+  description: "Object detection system using YOLOv8"
+
+# Model configuration
+model:
+  # Available models: yolov8n, yolov8s, yolov8m, yolov8l, yolov8x
+  default_model: "yolov8l"
+  pretrained_models:
+    yolov8n: "models/yolov8n.pt"
+    yolov8s: "models/yolov8s.pt"
+    yolov8m: "models/yolov8m.pt"
+    yolov8l: "models/yolov8l.pt"
+    yolov8x: "models/yolov8x.pt"
+
+  # Model parameters
+  parameters:
+    imgsz: 640
+    conf: 0.5
+    iou: 0.45
+    max_det: 300
+    half: false  # Use half precision (FP16)
+    device: "auto"  # auto, cpu, cuda, or device number
+
+# Training configuration
+training:
+  # Basic parameters
+  epochs: 100
+  patience: 10  # Early stopping patience
+  batch_size: "auto"  # auto, or specific number
+  workers: "auto"  # auto, or specific number
+
+  # Optimization
+  optimizer: "auto"  # auto, SGD, Adam, AdamW, RMSprop
+  lr0: 0.01  # Initial learning rate
+  lrf: 0.01  # Final learning rate factor
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+
+  # Augmentation
+  augmentation:
+    hsv_h: 0.015  # HSV-Hue augmentation
+    hsv_s: 0.7    # HSV-Saturation augmentation
+    hsv_v: 0.4    # HSV-Value augmentation
+    degrees: 0.0  # Rotation degrees
+    translate: 0.1  # Translation fraction
+    scale: 0.5    # Scale gain
+    shear: 0.0    # Shear degrees
+    perspective: 0.0  # Perspective fraction
+    flipud: 0.0   # Flip up-down probability
+    fliplr: 0.5   # Flip left-right probability
+    mosaic: 1.0   # Mosaic augmentation probability
+    mixup: 0.0    # Mixup augmentation probability
+    copy_paste: 0.0  # Copy-paste augmentation probability
+
+  # Advanced settings
+  advanced:
+    cos_lr: true  # Cosine learning rate scheduler
+    label_smoothing: 0.0
+    dropout: 0.0
+    amp: true  # Automatic Mixed Precision
+    deterministic: false
+    single_cls: false
+    rect: false
+    overlap_mask: true
+    mask_ratio: 4
+    dropout: 0.0
+
+# Data configuration
+data:
+  # Paths
+  train_dir: "data/train"
+  val_dir: "data/val"
+  test_dir: "data/test"
+
+  # Dataset settings
+  classes: ["box", "sack"]  # Class names
+  nc: 2  # Number of classes
+
+  # Data format
+  format: "yolo"  # yolo, coco, voc
+  cache: false  # Cache images in RAM/disk
+
+  # Image settings
+  image_size: [640, 640]
+  channels: 3
+  normalize: true
+
+# Prediction configuration
+prediction:
+  # Output settings
+  save: true
+  save_txt: true
+  save_conf: true
+  save_crop: false
+  show_labels: true
+  show_conf: true
+  show_boxes: true
+
+  # Visualization
+  line_width: 2
+  box_color: "auto"  # auto, or specific color
+  label_color: "white"
+  font_size: 0.5
+  font_thickness: 2
+
+  # Output directories
+  output_dir: "outputs/predictions"
+  results_dir: "outputs/results"
+  images_dir: "outputs/images"
+
+# GUI configuration
+gui:
+  # Window settings
+  window_title: "Object Detection with YOLO"
+  window_size: [500, 600]
+  theme: "default"  # default, dark, light
+
+  # Button settings
+  button_text: "Upload Image"
+  button_font: ["Arial", 12]
+  button_color: ["blue", "white"]
+
+  # Image display
+  image_size: [400, 300]
+  resize_method: "LANCZOS"  # NEAREST, BILINEAR, BICUBIC, LANCZOS
+
+  # Results display
+  results_font: ["Arial", 12]
+  results_justify: "left"
+
+# Paths configuration
+paths:
+  # Model paths
+  models_dir: "models"
+  trained_models_dir: "runs/detect"
+
+  # Data paths
+  data_dir: "data"
+  images_dir: "data/images"
+  labels_dir: "data/labels"
+
+  # Output paths
+  outputs_dir: "outputs"
+  logs_dir: "logs"
+  checkpoints_dir: "checkpoints"
+
+  # Documentation paths
+  docs_dir: "docs"
+  configs_dir: "configs"
+  scripts_dir: "scripts"
+
+# Hardware configuration
+hardware:
+  # GPU settings
+  cuda: true
+  cudnn_benchmark: true
+  cudnn_deterministic: false
+
+  # Memory settings
+  pin_memory: true
+  persistent_workers: true
+
+  # Performance
+  prefetch_factor: 2
+  num_workers: "auto"
+
+# Logging configuration
+logging:
+  # Log levels
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  console: true
+  file: true
+
+  # Log files
+  log_dir: "logs"
+  train_log: "training.log"
+  predict_log: "prediction.log"
+  error_log: "errors.log"
+
+  # TensorBoard
+  tensorboard: true
+  tensorboard_dir: "runs/tensorboard"
+
+# Performance optimization
+performance:
+  # Inference optimization
+  fuse: true  # Fuse Conv2d + BatchNorm2d layers
+  profile: false  # Profile model during inference
+
+  # Training optimization
+  sync_bn: false  # Synchronize BatchNorm across devices
+  workers: "auto"
+  batch_size: "auto"
+
+  # Memory optimization
+  cache_images: false
+  cache_format: "ram"  # ram, disk
+
+# Advanced settings
+advanced:
+  # Experimental features
+  experimental: false
+  deterministic: false
+
+  # Debug mode
+  debug: false
+  verbose: false
+
+  # Security
+  verify_ssl: true
+  allow_downloads: true
+
+  # Updates
+  check_updates: true
+  auto_update: false
+
+# Environment settings
+environment:
+  # Python version
+  python_version: "3.8+"
+
+  # Required packages
+  required_packages:
+    - ultralytics>=8.0.0
+    - opencv-python>=4.8.0
+    - torch>=2.0.0
+
+  # Optional packages
+  optional_packages:
+    - matplotlib>=3.7.0
+    - pandas>=2.0.0
+    - seaborn>=0.12.0
+
+  # Platform compatibility
+  platforms: ["windows", "linux", "macos"]
+  gpu_required: false
+  memory_required: "4GB"
+  disk_space_required: "2GB"
